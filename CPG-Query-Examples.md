@@ -8,3 +8,5 @@ This page will show you how to query the CPG in Cypher to browse code and retrie
 ## Identify used Hardcoded values
 
 ## Identify user Input reaching a Source
+
+# Code examples
