@@ -5,10 +5,14 @@ This page will show you how to query the CPG in Cypher to browse code and retrie
 
 ## Find Program Entry Points
 
+## Get Ordered Calls on Objects
+
 # DFG
 
 ## Identify used Hardcoded Values
 
 ## Identify User Input reaching a Source
 
-# Code examples
+# Code Examples
+
+## Find unchecked Return Values
