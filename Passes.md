@@ -1,0 +1,1 @@
+Passes get a prebuild CPG that at least contains the CPG-AST and output a modified AST. Their purpose is to extend the syntactic representation of code with additional nodes and edges to represent the semantics of the program. Passes can be executed in sequence, the output of the previous pass serving as input to the next pass. 
