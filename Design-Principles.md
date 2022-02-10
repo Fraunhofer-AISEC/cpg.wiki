@@ -1,0 +1,26 @@
+# The CPG represents the codes ...
+
+* Structure/Syntax
+* Data Flows
+* Execution Order/Control Flow
+* Variable Usage
+* Calls
+* The Type System
+
+# The CPG should parse ...
+
+* Incomplete code
+* Code with missing tool chains
+* With resilience to incorrect code
+* Language heterogeneous projects
+
+
+# CPG-Library users should be able to ...
+
+* Load projects and single files
+* Visualize and analyze code
+* Implement and register new Frontends
+* Extends and modify existing components, e.g. passes
+
+# The CPG-Transformation should be ...
+* Fast (enough). Small software projects should be loadable in seconds and large libraries in minutes.
