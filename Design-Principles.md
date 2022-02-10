@@ -21,7 +21,9 @@
 * Visualize and analyze code
 * Implement and register new Language Frontends
 * Extends and modify existing components, e.g. passes
+* Parse code incrementally 
 
 # The CPG-Transformation should be ...
-* Fast (enough). Small projects a single developer 
-  * asdfasdf
+* Fast (enough). 
+  * Small Projects/Development projects should be analyzable in real time, at most some seconds.
+  * Large libraries should take no longer then a few hours.
