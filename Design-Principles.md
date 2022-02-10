@@ -24,6 +24,8 @@
 * Parse code incrementally 
 
 # The CPG-Transformation should be ...
+* Language independent: Allow for language independent and cross-language queries
+* Information rich: contain language specific information in generalized structures
 * Fast (enough). 
   * Small Projects/Development projects should be analyzable in real time, at most some seconds.
   * Large libraries should take no longer then a few hours.
