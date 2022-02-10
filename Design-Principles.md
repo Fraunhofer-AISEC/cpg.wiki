@@ -29,3 +29,4 @@
 * Fast (enough). 
   * Small Projects/Development projects should be analyzable in real-time, at most some seconds.
   * Large libraries should take no longer than a few hours.
+  * About 5 to 10 times as long as the compilation process.
