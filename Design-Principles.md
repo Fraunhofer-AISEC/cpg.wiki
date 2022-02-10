@@ -19,8 +19,9 @@
 
 * Load projects and single files
 * Visualize and analyze code
-* Implement and register new Frontends
+* Implement and register new Language Frontends
 * Extends and modify existing components, e.g. passes
 
 # The CPG-Transformation should be ...
-* Fast (enough). Small software projects should be loadable in seconds and large libraries in minutes.
+* Fast (enough). Small projects a single developer 
+* * asdfasdf
