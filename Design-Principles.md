@@ -24,4 +24,4 @@
 
 # The CPG-Transformation should be ...
 * Fast (enough). Small projects a single developer 
-* * asdfasdf
+  * asdfasdf
