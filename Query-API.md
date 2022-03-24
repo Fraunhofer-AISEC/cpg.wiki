@@ -9,3 +9,9 @@ Part of: CWE XXX
 ```
 for all nodes(array_subscription_expression): |array.index| < |array.capacity|
 ```
+
+# Null pointer exception
+
+```
+for all nodes(n: has_base()): |node.base| != null
+```
