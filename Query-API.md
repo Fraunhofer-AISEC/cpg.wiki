@@ -1,6 +1,8 @@
 We want to create a way to create "rules" or "checks", that check for certain patterns in the code. Therefore we need to decide, if we want to have a "algorithmic" or a "descriptive" way to declare such as check.
 }
 
+Syntax explanation: `|x|` means, that `x` should be "resolved", either through constant propagation or other fancy algorithms.
+
 
 # Array out of bounds exception
 
