@@ -9,7 +9,7 @@ Syntax explanation: `|x|` means, that `x` should be "resolved", either through c
 Part of: CWE XXX
 
 ```
-for all nodes(array_subscription_expression): |array.index| < |array.capacity|
+for all nodes(array_subscription_expression): |max(array.index)| < |min(array.capacity)|
 ```
 
 # Null pointer exception
