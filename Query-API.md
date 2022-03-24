@@ -5,5 +5,5 @@ We want to create a way to create "rules" or "checks", that check for certain pa
 # Out of bounds exception
 
 ```
-for all nodes that are array_subscription_expressions, there must be: |array.index| < |array.capacity|
+for all nodes(array_subscription_expression): |array.index| < |array.capacity|
 ```
