@@ -22,7 +22,7 @@ forall (n: Node): n.has_base() => |n.base| != null
 # Memcpy too large source (Buffer Overflow)
 
 ```
-forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arg0)| < |sizeof(n.arg2)|
+forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[0])| < |sizeof(n.arguments[2])|
 ```
 
 # Division by 0
@@ -38,3 +38,21 @@ For assignments:
 forall (n: BinaryOperator): n.op == "=" => |max(n.rhs)| < |max_size(n.type)| land |max(n.rhs)| > |min_size(n.type)|
 ```
 For other expressions, we need to compute the effect of the operator
+
+# Use after free
+
+Intuition: No node which is reachable from a node `free(x)` must use `x`. Use EOG for reachability but I'm not sure how to say "don't use x". This is the most basic form.
+```
+forall (n: CallExpression): n.invokes.name == "free" => forall u in |EOG(n)|: u != n.arguments[0]
+```
+
+# Format string attack
+
+arg0 of functions such as `printf` must not be user input. Since I'm not aware that we have a general model for "this is user input" (yet), we could say that all options for the argument must be a Literal (not sure if the proposed notation makes sense though).
+```
+vuln_fcs = ["fprint", "printf", "sprintf", "snprintf", "vfprintf", "vprintf", "vsprintf", "vsnprintf"];
+forall (n: CallExpression): n.invokes.name in vuln_fcs => forall u in |backwards_DFG(n.arguments[0])|: u is Literal
+```
+
+
+Since many classical vulns. (injection) are related to user input, we probably need a way to specify sources of user input (or "sources" in general). To reduce FP, we probably also want to check some conditions over the path between the source and the sink (e.g. some checks are in place to check for critical characters/substrings, do escaping, etc.). Problem: There are tons of options.
