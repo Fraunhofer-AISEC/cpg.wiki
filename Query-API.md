@@ -20,9 +20,15 @@ forall (n: Node): n.has_base() => |n.base| != null
 ```
 
 # Memcpy too large source (Buffer Overflow)
-
+Part of CWE 120: Buffer Copy without Checking Size of Input ('Classic Buffer Overflow') --> do we also need to find selfwritten copy functions for buffers?
 ```
 forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[0])| < |sizeof(n.arguments[2])|
+```
+
+# Memcpy too small source 
+Part of 
+```
+forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[1])| >= |sizeof(n.arguments[2])|
 ```
 
 # Division by 0
@@ -56,3 +62,13 @@ forall (n: CallExpression): n.invokes.name in vuln_fcs => forall u in |backwards
 
 
 Since many classical vulns. (injection) are related to user input, we probably need a way to specify sources of user input (or "sources" in general). To reduce FP, we probably also want to check some conditions over the path between the source and the sink (e.g. some checks are in place to check for critical characters/substrings, do escaping, etc.). Problem: There are tons of options.
+
+# Access of Uninitialized Pointer (CWE 824)
+
+# Access of Invalid Memory Address
+
+# Invalid Access of Buffer (not only memcpy)
+
+# Unsecure Default Return Value
+
+# Missing Return Value Validation
