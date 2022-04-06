@@ -8,7 +8,7 @@ The following examples check that no such bug is present.
 # Array out of bounds exception
 
 Part of: CWE XXX
-
+Do we need to think of negative indices?
 ```
 forall (n: ArraySubscriptionExpression): |max(n.index)| < |min(n.array.capacity)|
 ```
@@ -26,7 +26,7 @@ forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[0]
 ```
 
 # Memcpy too small source 
-Part of 
+
 ```
 forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[1])| >= |sizeof(n.arguments[2])|
 ```
@@ -52,6 +52,8 @@ Intuition: No node which is reachable from a node `free(x)` must use `x`. Use EO
 forall (n: CallExpression): n.invokes.name == "free" => forall u in |EOG(n)|: u != n.arguments[0]
 ```
 
+# Double Free
+
 # Format string attack
 
 arg0 of functions such as `printf` must not be user input. Since I'm not aware that we have a general model for "this is user input" (yet), we could say that all options for the argument must be a Literal (not sure if the proposed notation makes sense though).
@@ -67,8 +69,15 @@ Since many classical vulns. (injection) are related to user input, we probably n
 
 # Access of Invalid Memory Address
 
-# Invalid Access of Buffer (not only memcpy)
-
 # Unsecure Default Return Value
 
-# Missing Return Value Validation
+# Missing Return Value Validation (Error checking)
+
+# Command Injection
+
+# Proper Nulltermination of Strings (C specific)
+
+# Improper Certificate Validation (CWE 306)
+
+# Use of Hard-coded Credentials (CWE 798)
+Idea: when crypto API is known, we could follow to input argument for passwords / keys ...
