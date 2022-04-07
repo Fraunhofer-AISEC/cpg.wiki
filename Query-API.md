@@ -108,5 +108,5 @@ val algo = read_from_file(/* some file */);
 if (val != "AES") {
   throw Exception();
 }
-val cipher = initialize_cipher(algo); // at this point one can infer that val must have the value "AES"
+val cipher = initialize_cipher(algo); // at this point one can infer that algo must have the value "AES"
 ```
