@@ -81,3 +81,32 @@ Since many classical vulns. (injection) are related to user input, we probably n
 
 # Use of Hard-coded Credentials (CWE 798)
 Idea: when crypto API is known, we could follow to input argument for passwords / keys ...
+
+
+# Scribbles
+
+## Test arguments of call expression
+```
+forall (n: CallExpression): n.invokes.name == "<function name>" => |n.arguments[<no.>]| == <value>
+```
+
+## Track return value of call expression
+`data_flow(from, to)` -- there exists a dataflow of the value `from` into a "sink" `to`
+
+```
+forall (n1: CallExpression, n2: CallExpression): n1.invokes.name == "<function name 1>" && n2.invokes.name == "<function name 2>" => data_flow(n1.returnValue, n2.arguments[<no.>])
+```
+
+## Ensure path property
+```
+forall (n: CallExpression, v: Value) : n.invokes.name == "<function name>" && data_flow(v, n.arguments[<no.>]) => inferred_property(v, <property>)
+```
+
+Example:
+```
+val algo = read_from_file(/* some file */);
+if (val != "AES") {
+  throw Exception();
+}
+val cipher = initialize_cipher(algo); // at this point one can infer that val must have the value "AES"
+```
