@@ -7,13 +7,12 @@ The following examples check that no such bug is present.
 
 # Array out of bounds exception
 
-Part of: CWE XXX
-Do we need to think of negative indices?
+Part of: CWE 119
 ```
-forall (n: ArraySubscriptionExpression): |max(n.index)| < |min(n.array.capacity)|
+forall (n: ArraySubscriptionExpression): |max(n.index)| < |min(n.array.capacity)| && |min(n.index)| >= 0
 ```
 
-# Null pointer exception
+# Null pointer dereference (CWE 476)
 
 ```
 forall (n: Node): n.has_base() => |n.base| != null
@@ -31,13 +30,13 @@ forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[0]
 forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[1])| >= |sizeof(n.arguments[2])|
 ```
 
-# Division by 0
+# Division by 0 (CWE 369)
 
 ```
 forall (n: BinaryOperator): n.op == "/" => not exists n.rhs == 0
 ```
 
-# Integer Overflow/Underflow
+# Integer Overflow/Underflow (CWE 190, 191, 128)
 
 For assignments:
 ```
@@ -62,7 +61,6 @@ vuln_fcs = ["fprint", "printf", "sprintf", "snprintf", "vfprintf", "vprintf", "v
 forall (n: CallExpression): n.invokes.name in vuln_fcs => forall u in |backwards_DFG(n.arguments[0])|: u is Literal
 ```
 
-
 Since many classical vulns. (injection) are related to user input, we probably need a way to specify sources of user input (or "sources" in general). To reduce FP, we probably also want to check some conditions over the path between the source and the sink (e.g. some checks are in place to check for critical characters/substrings, do escaping, etc.). Problem: There are tons of options.
 
 # Access of Uninitialized Pointer (CWE 824)
@@ -71,7 +69,15 @@ Since many classical vulns. (injection) are related to user input, we probably n
 
 # Unsecure Default Return Value
 
+Sounds like this always depends on the program? What is an insecure return value?
+
 # Missing Return Value Validation (Error checking)
+
+CWE 252
+
+I can't think of a simple query here which does not introduce too many findings because it often depends "what happens afterwards". Example: logging an error value is typically not problematic. Also, the return values can have very different meanings which makes it hard to find a solution for all issues.
+
+Simple idea 1: There has to be at least a check for the return value (probably for a given list of functions and respective error indicating return values).
 
 # Command Injection
 
@@ -79,9 +85,16 @@ Since many classical vulns. (injection) are related to user input, we probably n
 
 # Improper Certificate Validation (CWE 306)
 
+=> Use codyze?
+
 # Use of Hard-coded Credentials (CWE 798)
+
 Idea: when crypto API is known, we could follow to input argument for passwords / keys ...
 
+```
+relevant_args = {"function": "arg0"}
+forall (n: CallExpression): n.invokes.name in relevant_args.keys => forall u in |backwards_DFG(relevant_args(n.invokes.name))|: u !is Literal
+```
 
 # Scribbles
 
@@ -110,3 +123,7 @@ if (val != "AES") {
 }
 val cipher = initialize_cipher(algo); // at this point one can infer that algo must have the value "AES"
 ```
+
+# https://cwe.mitre.org/data/definitions/1228.html
+
+Should be easy by simply maintaining a list of the dangerous, inconsistent, obsolete, etc. functions and checking all `CallExpression`s
