@@ -133,3 +133,14 @@ val cipher = initialize_cipher(algo); // at this point one can infer that algo m
 # https://cwe.mitre.org/data/definitions/1228.html
 
 Should be easy by simply maintaining a list of the dangerous, inconsistent, obsolete, etc. functions and checking all `CallExpression`s
+
+
+# Which analyses do we need?
+
+* Integer range
+* Buffer size of constant sized arrays (mem size, no elements)
+* Data flow analysis (intraproc: DFG edges, interproc: missing)
+* Reachability (intraproc: EOG edges, interproc: missing)
+* Points-to information
+* Taint analysis
+* Constant propagation
