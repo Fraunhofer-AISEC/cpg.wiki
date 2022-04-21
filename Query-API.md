@@ -84,6 +84,9 @@ Simple idea 1: There has to be at least a check for the return value (probably f
 
 # Command Injection
 
+*  Perform data flow analysis and check if unchecked user input reaches function calling system commands
+
+
 # Proper Nulltermination of Strings (C specific)
 
 # Improper Certificate Validation (CWE 306)
