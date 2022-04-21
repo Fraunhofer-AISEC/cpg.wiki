@@ -71,6 +71,9 @@ Since many classical vulns. (injection) are related to user input, we probably n
 
 Sounds like this always depends on the program? What is an insecure return value?
 
+E.g.:
+*  Authorization: instead of assuming successful authorization (`authorized = true`) and checking for the contrary; start with assuming unauthorized (`authorized = false`) and check for authorization
+
 # Missing Return Value Validation (Error checking)
 
 CWE 252
