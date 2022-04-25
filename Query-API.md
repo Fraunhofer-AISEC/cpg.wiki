@@ -21,13 +21,13 @@ forall (n: Node): n.has_base() => |n.base| != null
 # Memcpy too large source (Buffer Overflow)
 Part of CWE 120: Buffer Copy without Checking Size of Input ('Classic Buffer Overflow') --> do we also need to find selfwritten copy functions for buffers?
 ```
-forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[0])| < |sizeof(n.arguments[2])|
+forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[0])| >= |sizeof(n.arguments[2])|
 ```
 
 # Memcpy too small source 
 
 ```
-forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[1])| >= |sizeof(n.arguments[2])|
+forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[1])| <= |sizeof(n.arguments[2])|
 ```
 
 # Division by 0 (CWE 369)
