@@ -48,10 +48,14 @@ For other expressions, we need to compute the effect of the operator
 
 Intuition: No node which is reachable from a node `free(x)` must use `x`. Use EOG for reachability but I'm not sure how to say "don't use x". This is the most basic form.
 ```
-forall (n: CallExpression): n.invokes.name == "free" => forall u in |EOG(n)|: u != n.arguments[0]
+result.all<CallExpression>({ it.name == "free" }) { outer -> !executionPath(outer) { (it as? DeclaredReferenceExpression)?.refersTo == (outer.arguments[0] as? DeclaredReferenceExpression)?.refersTo }.value }
 ```
 
 # Double Free
+
+```
+result.all<CallExpression>({ it.name == "free" }) { outer -> !executionPath(outer) { ((it as? CallExpression)?.name == "free" && ((it as? CallExpression)?.arguments?.getOrNull(0) as? DeclaredReferenceExpression)?.refersTo == (outer.arguments[0] as? DeclaredReferenceExpression)?.refersTo }.value }
+```
 
 # Format string attack
 
@@ -106,11 +110,10 @@ forall (n: CallExpression): n.invokes.name in relevant_args.keys => forall u in 
 
 ## Test arguments of call expression
 ```
-forall (n: CallExpression): n.invokes.name == "<function name>" => |n.arguments[<no.>]| == <value>
+result.all<CallExpression>({ it.name == "<function name>" }) { it.arguments[<no.>].value!! == const(<value>) }
 ```
 
 ## Track return value of call expression
-`data_flow(from, to)` -- there exists a dataflow of the value `from` into a "sink" `to`
 
 ```
 forall (n1: CallExpression, n2: CallExpression): n1.invokes.name == "<function name 1>" && n2.invokes.name == "<function name 2>" => data_flow(n1.returnValue, n2.arguments[<no.>])
