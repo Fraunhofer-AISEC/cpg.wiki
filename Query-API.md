@@ -9,38 +9,38 @@ The following examples check that no such bug is present.
 
 Part of: CWE 119
 ```
-forall (n: ArraySubscriptionExpression): |max(n.index)| < |min(n.array.capacity)| && |min(n.index)| >= 0
+result.all<ArraySubscriptionExpression>(mustSatisfy = { max(it.subscriptExpression) < min(it.size) && min(it.subscriptExpression) >= 0 })
 ```
 
 # Null pointer dereference (CWE 476)
 
 ```
-forall (n: Node): n.has_base() => |n.base| != null
+result.all<HasBase>(mustSatisfy={it.base() != null})
 ```
 
 # Memcpy too large source (Buffer Overflow)
 Part of CWE 120: Buffer Copy without Checking Size of Input ('Classic Buffer Overflow') --> do we also need to find selfwritten copy functions for buffers?
 ```
-forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[0])| >= |sizeof(n.arguments[2])|
+result.all<CallExpression>({ it.name == "memcpy" }, { sizeof(it.arguments[0]) >= min(it.arguments[2]) } )
 ```
 
 # Memcpy too small source 
 
 ```
-forall (n: CallExpression): n.invokes.name == "memcpy" => |sizeof(n.arguments[1])| <= |sizeof(n.arguments[2])|
+result.all<CallExpression>({ it.name == "memcpy" }, { sizeof(it.arguments[1]) <= max(it.arguments[2]) } )
 ```
 
 # Division by 0 (CWE 369)
 
 ```
-forall (n: BinaryOperator): n.op == "/" => not exists n.rhs == 0
+result.all<BinaryOperator>({ it.operatorCode == "/" }, { !(it.rhs.evaluate(MultiValueEvaluator()) as NumberSet).maybe(0) } )
 ```
 
 # Integer Overflow/Underflow (CWE 190, 191, 128)
 
 For assignments:
 ```
-forall (n: BinaryOperator): n.op == "=" => |max(n.rhs)| < |max_size(n.type)| land |max(n.rhs)| > |min_size(n.type)|
+result.all<Assignment>({ it.target?.type?.isPrimitive == true }, { max(it.value) <= maxSizeOfType(it.target!!.type) && min(it.value) >= minSizeOfType(it.target!!.type)})
 ```
 For other expressions, we need to compute the effect of the operator
 
